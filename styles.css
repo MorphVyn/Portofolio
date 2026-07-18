@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#14151A;
+  --bg-panel:#1A1B21;
+  --hairline:rgba(236,235,230,0.10);
+  --hairline-strong:rgba(236,235,230,0.20);
+  --accent:#BB9A63;
+  --accent-soft:rgba(187,154,99,0.12);
+  --text:#ECEBE6;
+  --text-dim:#9C9B93;
+  --text-faint:#63625B;
+  --serif:'Fraunces', serif;
+  --sans:'Inter', sans-serif;
+  --wrap-max:1080px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.7;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit; text-decoration:none;}
+a:focus-visible, button:focus-visible{outline:1px solid var(--accent); outline-offset:4px;}
+
+/* .wrap stretches with the viewport up to --wrap-max, with fluid side padding
+   so the layout doesn't leave large dead space on wide screens
+   but still stays readable and centered. */
+.wrap{
+  width:100%;
+  max-width:var(--wrap-max);
+  margin:0 auto;
+  padding:0 clamp(24px, 5vw, 64px);
+}
+
+.label{
+  font-family:var(--sans); font-size:11px; font-weight:600; color:var(--accent);
+  letter-spacing:0.16em; text-transform:uppercase;
+}
+
+/* ---------- NAV ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(20,21,26,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--hairline);
+}
+nav.wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:22px; padding-bottom:22px;
+  gap:20px;
+}
+.logo{
+  font-family:var(--serif); font-style:italic; font-weight:500; font-size:19px; letter-spacing:0.01em;
+  white-space:nowrap;
+}
+.navlinks{display:flex; gap:34px; font-size:13px; color:var(--text-dim);}
+.navlinks a{transition:color .2s ease; position:relative;}
+.navlinks a:hover{color:var(--text);}
+.btn-resume{
+  font-size:12.5px; font-weight:500; letter-spacing:0.03em;
+  border:1px solid var(--hairline-strong); color:var(--text);
+  padding:9px 18px; border-radius:2px;
+  transition:border-color .2s ease, color .2s ease, background .2s ease;
+  white-space:nowrap;
+}
+.btn-resume:hover{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+@media (max-width:640px){ .navlinks{display:none;} }
+
+/* ---------- HERO ---------- */
+.hero{padding:96px 0 88px;}
+.hero .label{display:block; margin-bottom:22px;}
+
+h1.name{
+  font-family:var(--serif); font-weight:500; font-style:normal;
+  font-size:clamp(38px,6vw,64px);
+  letter-spacing:-0.01em; line-height:1.08; margin-bottom:22px;
+}
+.role-line{
+  font-size:clamp(16px,1.6vw,18px); color:var(--text-dim); max-width:620px; margin-bottom:14px;
+  font-weight:400;
+  text-align:justify; text-justify:inter-word; hyphens:auto;
+}
+.role-line:last-of-type{margin-bottom:44px;}
+.role-line em{color:var(--text); font-style:italic; font-family:var(--serif);}
+
+.cta-row{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:76px;}
+.btn{
+  font-size:13px; font-weight:500; letter-spacing:0.02em; padding:13px 24px; border-radius:2px;
+  border:1px solid var(--hairline-strong); transition:all .2s ease; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary{background:var(--accent); color:#191510; border-color:var(--accent); font-weight:600;}
+.btn-primary:hover{background:#cbac78; transform:translateY(-1px);}
+.btn-ghost{color:var(--text); background:transparent;}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+/* ---------- CAPABILITIES (signature) ---------- */
+.capabilities{border-top:1px solid var(--hairline-strong);}
+.cap-row{
+  display:grid; grid-template-columns:30px 1fr; gap:20px;
+  padding:26px 0; border-bottom:1px solid var(--hairline);
+  align-items:baseline;
+}
+.cap-num{font-family:var(--serif); font-style:italic; font-size:15px; color:var(--text-faint); padding-top:2px;}
+.cap-name{font-family:var(--serif); font-size:19px; font-weight:500; margin-bottom:6px;}
+.cap-stack{font-size:12.5px; color:var(--text-faint); letter-spacing:0.02em;}
+@media (max-width:640px){
+  .cap-row{grid-template-columns:22px 1fr; gap:14px;}
+}
+
+/* ---------- SECTIONS ---------- */
+section{padding:80px 0;}
+.section-head{margin-bottom:44px;}
+.section-head .label{margin-bottom:14px; display:block;}
+.section-title{font-family:var(--serif); font-size:30px; font-weight:500; font-style:italic;}
+
+/* ---------- PROJECTS (editorial list) ---------- */
+.projects{border-top:1px solid var(--hairline-strong);}
+.project-row{
+  padding:38px 0; border-bottom:1px solid var(--hairline);
+}
+.pc-top{display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:10px; flex-wrap:wrap;}
+.pc-title{font-family:var(--serif); font-size:21px; font-weight:500; color:var(--text); max-width:640px;}
+.pc-status{
+  font-size:11px; color:var(--text-faint); letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap;
+}
+.pc-role{
+  font-size:12.5px; color:var(--accent); letter-spacing:0.04em; margin-bottom:16px; font-style:italic; font-family:var(--serif);
+}
+.pc-desc{
+  color:var(--text-dim); font-size:14.5px; margin-bottom:18px; max-width:680px;
+  text-align:justify; text-justify:inter-word; hyphens:auto;
+}
+.pc-stack{font-size:12px; color:var(--text-faint); margin-bottom:18px; letter-spacing:0.01em;}
+.pc-link{
+  font-size:13px; color:var(--text); border-bottom:1px solid var(--hairline-strong);
+  padding-bottom:2px; display:inline-flex; align-items:center; gap:7px; transition:border-color .2s ease, color .2s ease;
+}
+.pc-link:hover{color:var(--accent); border-color:var(--accent);}
+.pc-link .arrow{transition:transform .2s ease;}
+.pc-link:hover .arrow{transform:translateX(3px);}
+
+/* ---------- EXPERIENCE (editorial log) ---------- */
+.changelog{border-top:1px solid var(--hairline-strong);}
+.log-entry{
+  display:grid; grid-template-columns:140px 1fr; gap:24px;
+  padding:32px 0; border-bottom:1px solid var(--hairline);
+}
+.log-date{font-size:12.5px; color:var(--text-faint); padding-top:4px; letter-spacing:0.02em;}
+.log-title{font-family:var(--serif); font-size:19px; font-weight:500; margin-bottom:4px;}
+.log-org{font-size:13px; color:var(--accent); font-style:italic; font-family:var(--serif); margin-bottom:14px;}
+.log-list{list-style:none; color:var(--text-dim); font-size:14px;}
+.log-list li{position:relative; padding-left:16px; margin-bottom:8px;}
+.log-list li::before{content:'–'; position:absolute; left:0; color:var(--text-faint);}
+@media (max-width:640px){ .log-entry{grid-template-columns:1fr; gap:8px;} }
+
+/* ---------- SKILLS ---------- */
+.skillgrid{border-top:1px solid var(--hairline-strong);}
+.skill-row{
+  display:grid; grid-template-columns:170px 1fr; gap:24px;
+  padding:22px 0; border-bottom:1px solid var(--hairline);
+}
+.skill-row-title{font-size:12px; color:var(--text-faint); letter-spacing:0.1em; text-transform:uppercase; padding-top:2px;}
+.skill-row-items{color:var(--text-dim); font-size:14.5px;}
+@media (max-width:640px){ .skill-row{grid-template-columns:1fr; gap:6px;} }
+
+/* ---------- EDUCATION strip ---------- */
+.edu-strip{
+  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;
+  padding:28px 0; border-top:1px solid var(--hairline-strong); border-bottom:1px solid var(--hairline-strong);
+}
+.edu-strip .name{font-family:var(--serif); font-weight:500; font-size:17px;}
+.edu-strip .sub{color:var(--text-dim); font-size:13.5px; margin-top:2px;}
+.edu-strip .date{font-size:12.5px; color:var(--text-faint);}
+
+/* ---------- FOOTER / CONTACT ---------- */
+footer{padding:88px 0 56px;}
+.contact-title{font-family:var(--serif); font-style:italic; font-weight:500; font-size:30px; margin-bottom:14px;}
+.contact-sub{
+  color:var(--text-dim); font-size:14.5px; margin-bottom:40px; max-width:520px;
+  text-align:justify; text-justify:inter-word; hyphens:auto;
+}
+.endpoints{border-top:1px solid var(--hairline-strong);}
+.endpoint{
+  font-size:14px; display:flex; align-items:baseline; gap:16px;
+  padding:18px 0; border-bottom:1px solid var(--hairline);
+  transition:color .2s ease;
+}
+.endpoint:hover{color:var(--accent);}
+.endpoint .method{color:var(--text-faint); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; min-width:64px;}
+.endpoint .val{color:var(--text); margin-left:auto;}
+.endpoint:hover .val{color:var(--accent);}
+.copyright{font-size:12px; color:var(--text-faint); margin-top:40px;}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s cubic-bezier(.16,.84,.44,1), transform .8s cubic-bezier(.16,.84,.44,1);
+  transition-delay:.15s;
+}
+.reveal.in-view{opacity:1; transform:none;}
+@media (prefers-reduced-motion: reduce){
+  .reveal{transition:none; opacity:1; transform:none;}
+}
+
+/* Justify reads poorly in a narrow column — big gaps between words.
+   Fall back to normal left-aligned text on small screens. */
+@media (max-width:640px){
+  .role-line, .pc-desc, .contact-sub{
+    text-align:left; hyphens:none;
+  }
+}
