@@ -1,8 +1,9 @@
-export default function SectionHead({ label, title, decode = false }) {
+export default function SectionHead({ title, note, id }) {
   return (
     <div className="section-head">
-      <span className="label">{label}</span>
-      <div className={decode ? 'section-title decode-target' : 'section-title'}>{title}</div>
+      <span className="slits" aria-hidden="true"><i /><i /><i /></span>
+      <h2 className="section-title" id={id}>{title}</h2>
+      {note && <p className="section-note">{note}</p>}
     </div>
   );
 }

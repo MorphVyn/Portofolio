@@ -1,30 +1,36 @@
-import Reveal from './Reveal';
 import { contact, profile } from '@/data/portfolio';
 
 export default function Contact() {
   return (
-    <Reveal as="footer" id="contact">
+    <footer id="contact" className="contact">
       <div className="wrap">
-        <div className="contact-title">{contact.title}</div>
-        <p className="contact-sub">{contact.subtitle}</p>
-        <div className="endpoints">
-          {contact.links.map((l) => {
-            const external = l.href.startsWith('http');
-            return (
-              <a
-                key={l.method}
-                className="endpoint"
-                href={l.href}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                <span className="method">{l.method}</span>
-                <span className="val">{l.value}</span>
-              </a>
-            );
-          })}
+        <div className="contact-grid">
+          <div>
+            <h2 className="contact-title">{contact.title}</h2>
+            <p className="contact-sub">{contact.subtitle}</p>
+          </div>
+          <div className="channels">
+            {contact.links.map((l) => {
+              const external = l.href.startsWith('http');
+              return (
+                <a
+                  key={l.method}
+                  className="channel chamfer"
+                  href={l.href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <span className="channel-method">{l.method}</span>
+                  <span className="channel-value">{l.value}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
-        <div className="copyright">© {new Date().getFullYear()} {profile.name}</div>
+        <div className="copyright">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <a href="#top">Back to top</a>
+        </div>
       </div>
-    </Reveal>
+    </footer>
   );
 }

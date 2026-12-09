@@ -1,18 +1,17 @@
-import Reveal from './Reveal';
 import SectionHead from './SectionHead';
 import { education } from '@/data/portfolio';
 
 export default function Education() {
   return (
-    <Reveal id="education">
-      <SectionHead label="Academic" title="Education" />
-      <div className="edu-strip">
+    <section id="education" className="section" aria-labelledby="h-edu">
+      <SectionHead id="h-edu" title="Education" />
+      <div className="edu chamfer">
         <div>
-          <div className="name">{education.school}</div>
-          <div className="sub">{education.degree}</div>
+          <h3 className="edu-school">{education.school}</h3>
+          <p className="edu-degree">{education.degree}</p>
         </div>
-        <div className="date">{education.date}</div>
+        <p className="edu-date">{education.date}</p>
       </div>
-    </Reveal>
+    </section>
   );
 }

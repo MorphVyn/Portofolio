@@ -1,25 +1,22 @@
-import Reveal from './Reveal';
 import SectionHead from './SectionHead';
 import { experience } from '@/data/portfolio';
 
 export default function Experience() {
   return (
-    <Reveal id="experience">
-      <SectionHead label="Work Log" title="Experience" />
-      <div className="changelog">
+    <section id="experience" className="section" aria-labelledby="h-exp">
+      <SectionHead id="h-exp" title="Experience" />
+      <ol className="timeline">
         {experience.map((e) => (
-          <div key={e.title + e.org} className="log-entry">
-            <div className="log-date">{e.date}</div>
-            <div>
-              <div className="log-title">{e.title}</div>
-              <div className="log-org">{e.org}</div>
-              <ul className="log-list">
-                {e.points.map((pt) => <li key={pt}>{pt}</li>)}
-              </ul>
-            </div>
-          </div>
+          <li key={e.title + e.org} className="tl-item">
+            <p className="tl-date">{e.date}</p>
+            <h3 className="tl-title">{e.title}</h3>
+            <p className="tl-org">{e.org}</p>
+            <ul className="tl-points">
+              {e.points.map((pt) => <li key={pt}>{pt}</li>)}
+            </ul>
+          </li>
         ))}
-      </div>
-    </Reveal>
+      </ol>
+    </section>
   );
 }

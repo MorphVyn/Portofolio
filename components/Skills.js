@@ -1,19 +1,18 @@
-import Reveal from './Reveal';
 import SectionHead from './SectionHead';
 import { skills } from '@/data/portfolio';
 
 export default function Skills() {
   return (
-    <Reveal id="skills">
-      <SectionHead label="Tech Stack" title="Skills" />
-      <div className="skillgrid">
+    <section id="skills" className="section" aria-labelledby="h-skills">
+      <SectionHead id="h-skills" title="Skills" />
+      <div className="skills">
         {skills.map((s) => (
-          <div key={s.title} className="skill-row">
-            <div className="skill-row-title">{s.title}</div>
-            <div className="skill-row-items">{s.items}</div>
+          <div key={s.title} className="skill chamfer">
+            <h3 className="skill-title">{s.title}</h3>
+            <p className="skill-items">{s.items}</p>
           </div>
         ))}
       </div>
-    </Reveal>
+    </section>
   );
 }

@@ -13,14 +13,15 @@ npm run build    # hasil statis di folder out/
 ## Edit konten
 
 Semua isi (profil, project, pengalaman, skill, kontak) ada di [`data/portfolio.js`](data/portfolio.js).
-Nambah project cukup tambah satu objek ke array `projects` — pilih `theme` (`data`, `donate`, `eco`, `iot`, `ticket`)
-dan `icon` (`database`, `heart`, `drop`, `chip`, `ticket`).
+Nambah project cukup tambah satu objek ke array `projects`. Set `current: true` supaya tampil besar di
+"What I'm building now", pilih `icon` (`database`, `heart`, `drop`, `chip`, `ticket`, `shirt`, `flame`),
+dan isi `repo: null` kalau repository-nya private.
 
 ## Struktur
 
 ```
 app/          layout.js (font, metadata), page.js, globals.css
-components/   satu komponen per section + Preloader, StarsBackground, Reveal (animasi scroll & decode)
+components/   satu komponen per section + Crest (ilustrasi pelat di hero)
 data/         portfolio.js — sumber konten
 public/       CV (PDF)
 ```
