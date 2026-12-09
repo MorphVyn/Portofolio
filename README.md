@@ -29,5 +29,11 @@ public/       CV (PDF)
 
 ## Deploy
 
-- **Vercel / Netlify**: import repo, langsung jalan.
-- **GitHub Pages** (di subpath `/Portofolio`): build dengan `NEXT_PUBLIC_BASE_PATH=/Portofolio npm run build`, lalu publish folder `out/`.
+**GitHub Pages (otomatis):** workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) membuild dan
+mempublish situs setiap ada push ke `main`. Aktifkan sekali di GitHub: **Settings → Pages → Source → GitHub Actions**.
+Situs tampil di `https://morphvyn.github.io/Portofolio/`.
+
+Base path (`/Portofolio`) diatur otomatis oleh workflow. Untuk mencoba build seperti di Pages secara lokal
+(PowerShell): `$env:NEXT_PUBLIC_BASE_PATH="/Portofolio"; npm run build`, lalu sajikan folder `out/` di bawah `/Portofolio/`.
+
+**Vercel / Netlify:** import repo, langsung jalan tanpa base path.
