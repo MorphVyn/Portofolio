@@ -1,23 +1,24 @@
 /* =====================================================================
-   Tema: "rangka mecha" — pelat armor terang di atas rangka gelap.
+   Tema: "rangka mecha" versi terang — pelat armor putih, garis & tinta navy.
    Font di-load lewat next/font (app/layout.js): --font-display, --font-body
    ===================================================================== */
 
 :root{
   /* warna */
-  --frame:#0B1426;        /* rangka / background */
-  --plate:#141F38;        /* panel */
-  --plate-hi:#1B2847;     /* panel saat hover */
-  --armor:#E8EBEF;        /* pelat putih, teks utama */
-  --armor-shade:#C9CFD8;
-  --steel:#9AA6BF;        /* teks sekunder */
-  --steel-dim:#6C7896;
-  --cobalt:#3460D9;
-  --cobalt-soft:rgba(52,96,217,.22);
+  --frame:#F4F6F9;        /* background halaman */
+  --plate:#FFFFFF;        /* panel */
+  --plate-hi:#EEF2F8;     /* panel saat hover */
+  --armor:#0E1A33;        /* tinta utama: teks, isian tegas (navy) */
+  --armor-shade:#33415F;
+  --steel:#56637E;        /* teks sekunder */
+  --steel-dim:#636E87;
+  --cobalt:#2F55C8;
+  --cobalt-soft:rgba(47,85,200,.14);
   --crimson:#D7263D;
-  --gold:#E8B33A;
-  --edge:rgba(154,166,191,.22);   /* garis tepi pelat */
-  --edge-hi:rgba(154,166,191,.5);
+  --gold:#E2A21B;
+  --focus:#2F55C8;
+  --edge:rgba(14,26,51,.14);      /* garis tepi pelat */
+  --edge-hi:rgba(14,26,51,.32);
 
   --display:var(--font-display), 'Oxanium', sans-serif;
   --body:var(--font-body), 'Barlow', sans-serif;
@@ -45,15 +46,15 @@ body{
 body::before{
   content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:
-    radial-gradient(60rem 40rem at 88% -10%, rgba(52,96,217,.20), transparent 60%),
-    radial-gradient(40rem 30rem at -10% 110%, rgba(52,96,217,.10), transparent 60%),
-    linear-gradient(rgba(154,166,191,.045) 1px, transparent 1px) 0 0 / 96px 96px,
-    linear-gradient(90deg, rgba(154,166,191,.045) 1px, transparent 1px) 0 0 / 96px 96px;
+    radial-gradient(60rem 40rem at 88% -10%, rgba(47,85,200,.10), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 110%, rgba(47,85,200,.06), transparent 60%),
+    linear-gradient(rgba(14,26,51,.045) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, rgba(14,26,51,.045) 1px, transparent 1px) 0 0 / 96px 96px;
 }
 
 a{color:inherit; text-decoration:none;}
 img, svg{display:block;}
-:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+:focus-visible{outline:2px solid var(--focus); outline-offset:3px;}
 
 .wrap{width:100%; max-width:var(--wrap); margin:0 auto; padding:0 clamp(20px, 5vw, 48px);}
 
@@ -83,19 +84,19 @@ img, svg{display:block;}
   transition:color .15s ease;
 }
 .btn::before{transition:background .15s ease;}
-.btn-primary{--fill:var(--armor); --line:var(--armor); color:var(--frame);}
-.btn-primary:hover{--fill:#FFFFFF;}
+.btn-primary{--fill:var(--armor); --line:var(--armor); color:#FFFFFF;}
+.btn-primary:hover{--fill:var(--cobalt); --line:var(--cobalt);}
 .btn-ghost{--fill:var(--frame); --line:var(--edge-hi); color:var(--armor);}
 .btn-ghost:hover{--fill:var(--plate-hi); --line:var(--armor-shade);}
 /* outline terpotong clip-path, jadi fokus ditandai lewat tepi emas tebal */
-.btn:focus-visible{outline:none; --line:var(--gold);}
+.btn:focus-visible{outline:none; --line:var(--focus);}
 .btn:focus-visible::before{inset:3px;}
 .btn svg{width:16px; height:16px;}
 
 /* ---------- header ---------- */
 .site-header{
   position:sticky; top:0; z-index:50;
-  background:rgba(11,20,38,.86);
+  background:rgba(244,246,249,.88);
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--edge);
 }
@@ -107,7 +108,7 @@ img, svg{display:block;}
 .brand-mark{
   --cut:7px; --fill:var(--armor); --line:var(--armor);
   width:34px; height:34px; display:grid; place-items:center;
-  color:var(--frame); font-size:13px; font-weight:700; letter-spacing:.02em;
+  color:#FFFFFF; font-size:13px; font-weight:700; letter-spacing:.02em;
 }
 .navlinks{display:flex; gap:26px; margin-left:auto; font-size:15px; color:var(--steel);}
 .navlinks a{position:relative; padding:6px 0; transition:color .15s ease;}
@@ -168,13 +169,14 @@ img, svg{display:block;}
 
 .crest{width:100%; max-width:420px; justify-self:end; aspect-ratio:1;}
 .crest svg{width:100%; height:100%; overflow:visible;}
-.crest .p-white{fill:var(--armor);}
-.crest .p-shade{fill:var(--armor-shade);}
+.crest .plate{stroke:rgba(14,26,51,.55); stroke-width:1.5; stroke-linejoin:round;}
+.crest .p-white{fill:#FFFFFF;}
+.crest .p-shade{fill:#DCE2EC;}
 .crest .p-cobalt{fill:var(--cobalt);}
-.crest .p-dark{fill:#22315A;}
+.crest .p-dark{fill:#1B2A4F;}
 .crest .p-crimson{fill:var(--crimson);}
 .crest .v-line{fill:none; stroke:var(--gold); stroke-width:2; stroke-linejoin:miter; opacity:.9;}
-.crest .panel-line{fill:none; stroke:var(--frame); stroke-width:2;}
+.crest .panel-line{fill:none; stroke:rgba(14,26,51,.4); stroke-width:1.5;}
 .crest .ring{fill:none; stroke:var(--edge-hi); stroke-width:1; stroke-dasharray:3 7;}
 
 /* Satu-satunya animasi otomatis: pelat crest terpasang saat halaman dibuka */
@@ -215,7 +217,7 @@ img, svg{display:block;}
 .chips{display:flex; flex-wrap:wrap; gap:6px; list-style:none;}
 .chips li{
   font-size:13px; line-height:1; color:var(--armor-shade);
-  padding:7px 10px; background:rgba(154,166,191,.08); border:1px solid var(--edge);
+  padding:7px 10px; background:rgba(14,26,51,.04); border:1px solid var(--edge);
 }
 
 /* ---------- project: sedang dikerjakan ---------- */
@@ -223,7 +225,7 @@ img, svg{display:block;}
 .lead{--cut:22px; display:flex; flex-direction:column;}
 .lead:hover{--line:var(--edge-hi);}
 .lead-head{
-  background:var(--armor); color:var(--frame);
+  background:var(--armor); color:#FFFFFF;
   padding:22px 28px 20px;
   display:flex; align-items:flex-start; gap:14px;
   position:relative;
@@ -233,10 +235,10 @@ img, svg{display:block;}
   content:''; position:absolute; left:28px; right:64px; bottom:0; height:4px;
   background:linear-gradient(90deg, var(--cobalt) 0 38%, transparent 38% 40%, var(--crimson) 40% 46%, transparent 46%);
 }
-.lead-icon{display:block; width:26px; height:26px; flex-shrink:0; margin-top:3px; color:var(--cobalt);}
+.lead-icon{display:block; width:26px; height:26px; flex-shrink:0; margin-top:3px; color:#8FB0FF;}
 .lead-icon svg{width:100%; height:100%;}
 .lead-title{font-family:var(--display); font-weight:700; font-size:22px; line-height:1.25;}
-.lead-sub{font-size:14px; color:#46526E; margin-top:4px;}
+.lead-sub{font-size:14px; color:rgba(244,246,249,.72); margin-top:4px;}
 .lead-body{padding:22px 28px 28px; display:flex; flex-direction:column; gap:18px; flex:1;}
 .lead-role{display:flex; align-items:center; gap:10px; font-size:15px; color:var(--armor);}
 .lead-desc{color:var(--steel); font-size:16px;}
@@ -309,7 +311,7 @@ img, svg{display:block;}
 .channel{--cut:12px; padding:18px 20px; display:flex; flex-direction:column; gap:2px;}
 .channel::before{transition:background .15s ease;}
 .channel:hover{--fill:var(--plate-hi); --line:var(--edge-hi);}
-.channel:focus-visible{outline:none; --line:var(--gold);}
+.channel:focus-visible{outline:none; --line:var(--focus);}
 .channel:focus-visible::before{inset:2px;}
 .channel-method{font-size:14px; color:var(--steel);}
 .channel-value{font-family:var(--display); font-weight:600; font-size:17px; overflow-wrap:anywhere;}
@@ -338,8 +340,8 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
   --tooth:28px;
   position:absolute; top:0; bottom:0;
   background:
-    repeating-linear-gradient(180deg, transparent 0 calc(12.5vh - 2px), rgba(0,0,0,.45) calc(12.5vh - 2px) 12.5vh),
-    linear-gradient(180deg, #1D2A4A 0%, #121B33 55%, #0E162B 100%);
+    repeating-linear-gradient(180deg, transparent 0 calc(12.5vh - 2px), rgba(14,26,51,.12) calc(12.5vh - 2px) 12.5vh),
+    linear-gradient(180deg, #FFFFFF 0%, #E9EDF3 55%, #D9E0EA 100%);
   animation:doorOpen .9s cubic-bezier(.72,0,.18,1) 1.3s forwards;
 }
 .door.left{
@@ -355,9 +357,9 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 /* garis kobalt & strip peringatan di dekat sambungan */
 .door::before{
   content:''; position:absolute; top:0; bottom:0; width:18px;
-  background:repeating-linear-gradient(-45deg, rgba(232,179,58,.32) 0 9px, transparent 9px 18px);
+  background:repeating-linear-gradient(-45deg, rgba(226,162,27,.55) 0 9px, transparent 9px 18px);
 }
-.door::after{content:''; position:absolute; top:0; bottom:0; width:3px; background:var(--cobalt); box-shadow:0 0 18px rgba(52,96,217,.8);}
+.door::after{content:''; position:absolute; top:0; bottom:0; width:3px; background:var(--cobalt); box-shadow:0 0 14px rgba(47,85,200,.55);}
 .door.left::before{right:48px;}
 .door.left::after{right:calc(var(--tooth) + 2px);}
 .door.right::before{left:48px;}
@@ -365,8 +367,8 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 /* panel cekung besar */
 .door-panel{
   position:absolute; left:12%; right:22%; height:30%;
-  border:1px solid rgba(154,166,191,.16);
-  background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.02));
+  border:1px solid rgba(14,26,51,.12);
+  background:linear-gradient(180deg, rgba(14,26,51,.05), rgba(255,255,255,.5));
   clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
 }
 .door-panel:first-child{top:9%;}
@@ -377,8 +379,8 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 /* --- bingkai atas/bawah --- */
 .gate-bar{
   position:absolute; left:0; right:0; height:7vh; z-index:2;
-  background:linear-gradient(180deg, #0B1426, #141F38);
-  border-color:rgba(154,166,191,.25); border-style:solid; border-width:0;
+  background:linear-gradient(180deg, #FFFFFF, #E9EDF3);
+  border-color:rgba(14,26,51,.18); border-style:solid; border-width:0;
   animation:barOut .7s cubic-bezier(.72,0,.18,1) 1.3s forwards;
 }
 .gate-bar.top{top:0; border-bottom-width:1px; --to:-100%;}
@@ -393,10 +395,10 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 .hub-face{
   position:absolute; inset:0; border-radius:50%;
   background:
-    radial-gradient(circle, #0B1426 0 26%, transparent 27%),
-    repeating-conic-gradient(from 0deg, #2A3A63 0 10deg, #1B2847 10deg 30deg);
-  border:2px solid var(--armor-shade);
-  box-shadow:inset 0 0 0 10px #141F38, inset 0 0 0 11px rgba(154,166,191,.35);
+    radial-gradient(circle, var(--armor) 0 26%, transparent 27%),
+    repeating-conic-gradient(from 0deg, #C3CCDB 0 10deg, #E6EBF2 10deg 30deg);
+  border:2px solid var(--armor);
+  box-shadow:inset 0 0 0 10px #F4F6F9, inset 0 0 0 11px rgba(14,26,51,.3), 0 8px 24px rgba(14,26,51,.18);
   animation:hubTurn .3s cubic-bezier(.5,0,.2,1) 1s forwards;
 }
 /* lampu kunci: merah (terkunci) -> emas (terbuka) */
@@ -419,26 +421,26 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 .gate-msgs{position:relative; height:22px; font-size:14px; color:var(--steel);}
 .gate-msgs span{position:absolute; inset:0;}
 .gate-msgs .m1{animation:fadeOut .15s ease .95s forwards;}
-.gate-msgs .m2{opacity:0; color:var(--gold); animation:fadeIn .15s ease 1s forwards;}
-.gate-progress{height:2px; background:rgba(154,166,191,.2); margin:12px 0 10px; overflow:hidden;}
+.gate-msgs .m2{opacity:0; color:var(--cobalt); animation:fadeIn .15s ease 1s forwards;}
+.gate-progress{height:2px; background:rgba(14,26,51,.12); margin:12px 0 10px; overflow:hidden;}
 .gate-progress i{display:block; height:100%; width:0; background:var(--armor); animation:fill .9s cubic-bezier(.4,0,.2,1) .15s forwards;}
 .gate-lamps{display:flex; justify-content:center; gap:8px;}
-.gate-lamps i{width:16px; height:4px; background:rgba(154,166,191,.25); animation:lampOn .1s linear forwards; animation-delay:calc(.2s + var(--n) * .14s);}
+.gate-lamps i{width:16px; height:4px; background:rgba(14,26,51,.14); animation:lampOn .1s linear forwards; animation-delay:calc(.2s + var(--n) * .14s);}
 @keyframes fill{ to{ width:100%; } }
-@keyframes lampOn{ to{ background:var(--cobalt); box-shadow:0 0 8px rgba(52,96,217,.9); } }
+@keyframes lampOn{ to{ background:var(--cobalt); box-shadow:0 0 8px rgba(47,85,200,.6); } }
 @keyframes fadeOut{ to{ opacity:0; } }
 @keyframes fadeIn{ to{ opacity:1; } }
 
 /* --- bingkai HUD kokpit (terlihat saat pintu terbuka) --- */
 .gate-hud{position:absolute; inset:0; z-index:1; opacity:0; animation:hudIn 1.15s ease-out 1.35s forwards; pointer-events:none;}
-.hud-c{position:absolute; width:clamp(40px, 8vw, 90px); height:clamp(40px, 8vw, 90px); border:2px solid var(--gold); opacity:.8;}
+.hud-c{position:absolute; width:clamp(40px, 8vw, 90px); height:clamp(40px, 8vw, 90px); border:2px solid var(--cobalt); opacity:.7;}
 .hud-c.tl{top:12vh; left:10vw; border-right:0; border-bottom:0;}
 .hud-c.tr{top:12vh; right:10vw; border-left:0; border-bottom:0;}
 .hud-c.bl{bottom:12vh; left:10vw; border-right:0; border-top:0;}
 .hud-c.br{bottom:12vh; right:10vw; border-left:0; border-top:0;}
 .hud-reticle{
   position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px;
-  border:1px solid rgba(232,179,58,.7); transform:rotate(45deg);
+  border:1px solid rgba(47,85,200,.6); transform:rotate(45deg);
 }
 @keyframes hudIn{
   0%{opacity:0; transform:scale(.94);}
@@ -450,7 +452,7 @@ html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 .gate-skip{
   position:absolute; right:20px; bottom:calc(7vh + 16px); z-index:4;
   font-family:var(--body); font-size:14px; color:var(--steel);
-  background:rgba(11,20,38,.7); border:1px solid var(--edge-hi); padding:8px 14px; cursor:pointer;
+  background:rgba(255,255,255,.85); border:1px solid var(--edge-hi); padding:8px 14px; cursor:pointer;
   animation:fadeOut .2s ease 1.2s forwards;
 }
 .gate-skip:hover{color:var(--armor); border-color:var(--armor-shade);}
