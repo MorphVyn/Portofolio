@@ -8,22 +8,48 @@ export const profile = {
   resume: 'CV_Ricky_Satria_Atmaja.pdf',
   // Paragraf hero; bagian di dalam *...* ditampilkan miring (emphasis)
   intro: [
-    'A *backend & DevOps engineer*, *IoT tinkerer* and *2D game developer* studying Computer Science at UPN "Veteran" Jakarta.',
+    'A *backend & full-stack engineer*, *IoT tinkerer* and *2D game developer* studying Computer Science at UPN "Veteran" Jakarta.',
     'Building complete systems, from microservice gateways and IoT data pipelines to playable worlds.',
     'Beyond the stack, I bring a sharp focus on problem-solving, ease working and communicating with others, and genuine strength in team collaboration — always doing my best to earn and keep your trust.',
   ],
 };
 
 export const capabilities = [
-  { name: 'Web & Backend Engineering', stack: 'Node.js · Express · PHP · PostgreSQL · Docker · Nginx' },
-  { name: 'Microservices & API Gateways', stack: 'JWT · OAuth 2.0 · Rate Limiting · RabbitMQ · Kubernetes' },
+  { name: 'Web & Backend Engineering', stack: 'Go · Node.js · Express · PHP · PostgreSQL · Docker · Nginx' },
+  { name: 'Microservices & API Gateways', stack: 'JWT · OAuth 2.0 · Traefik · RabbitMQ · Kubernetes' },
   { name: 'IoT & Embedded Systems', stack: 'ESP32 · RFID · MQTT · Node-RED · Firebase' },
+  { name: 'Frontend & Interactive Web', stack: 'Next.js · React · Tailwind CSS · MediaPipe · MapLibre' },
   { name: 'Game Development', stack: 'Unity · C# · Tilemap Design' },
 ];
 
 // theme: data | donate | eco | iot | ticket  (pola background kartu, lihat globals.css)
-// icon : database | heart | drop | chip | ticket (lihat components/Icon.js)
+// icon : database | heart | drop | chip | ticket | shirt | flame (lihat components/Icon.js)
+// repo boleh dikosongkan (null) untuk project private
 export const projects = [
+  {
+    title: 'EPICC : Power Plant Gas & LNG Supply Monitoring',
+    status: 'In progress',
+    role: 'Backend & Full-Stack Engineer',
+    description:
+      'Monitoring dashboard that tracks pipeline gas and LNG supply to power plants on a live map. Built as three Go microservices — assets, report ingestion and monitoring — each owning its own PostgreSQL/PostGIS database and exchanging events through RabbitMQ (outbox pattern) behind a Traefik gateway. Field reports sent over WhatsApp flow in through n8n, are parsed into a verification queue, and feed a status engine that propagates impact along supply links, flags anomalies and sends notifications. The Next.js + MapLibre front end streams status changes over SSE.',
+    stack: ['Go', 'PostgreSQL + PostGIS', 'RabbitMQ', 'Traefik', 'Docker Compose', 'n8n', 'Next.js', 'MapLibre', 'SSE'],
+    repo: null,
+    theme: 'data',
+    icon: 'flame',
+    accent: '#4DD4E0',
+  },
+  {
+    title: 'Shifty : Virtual Try-On E-Commerce',
+    status: 'In progress',
+    role: 'Frontend Developer',
+    description:
+      'Team-built fashion store where shoppers can try clothes on before buying. I built the live try-on screen — a webcam feed with MediaPipe pose detection that overlays the selected garment on the body in real time — and the photo-based realistic try-on flow (upload, processing queue, before/after result, GPU-offline state), plus the product detail page, category listing with URL-driven filters, and a sandbox checkout with address form and confirmation.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MediaPipe Pose'],
+    repo: null,
+    theme: 'donate',
+    icon: 'shirt',
+    accent: '#FF9F43',
+  },
   {
     title: 'InfraVision : AI-Powered Infrastructure Reporting Platform',
     status: 'Deployed',
@@ -110,10 +136,10 @@ export const experience = [
 ];
 
 export const skills = [
-  { title: 'Languages', items: 'JavaScript/TypeScript, Python, C#, C++, Java, PHP' },
-  { title: 'Frameworks', items: 'Node.js / Express, React, Next.js, Laravel, CodeIgniter 4, Slim 4' },
-  { title: 'Database', items: 'MySQL, PostgreSQL, MongoDB, Firebase, Supabase' },
-  { title: 'Backend & DevOps', items: 'Docker, Kubernetes, GitHub Actions CI/CD, Nginx, JWT / OAuth 2.0, API Gateway' },
+  { title: 'Languages', items: 'JavaScript/TypeScript, Go, Python, C#, C++, Java, PHP' },
+  { title: 'Frameworks', items: 'Node.js / Express, React, Next.js, Tailwind CSS, Laravel, CodeIgniter 4, Slim 4, MediaPipe' },
+  { title: 'Database', items: 'MySQL, PostgreSQL / PostGIS, MongoDB, Firebase, Supabase' },
+  { title: 'Backend & DevOps', items: 'Docker, Kubernetes, GitHub Actions CI/CD, Nginx, Traefik, RabbitMQ, n8n, JWT / OAuth 2.0' },
   { title: 'IoT & Embedded', items: 'ESP32, PlatformIO, RFID (MFRC522), MQTT, Node-RED, Wokwi' },
   { title: 'Game Development', items: 'Unity (2D), C# Scripting, Sprite Animation, Tilemap Design' },
 ];
