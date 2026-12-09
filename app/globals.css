@@ -316,3 +316,149 @@ img, svg{display:block;}
 .copyright{margin-top:64px; font-size:14px; color:var(--steel-dim); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
 @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
 @media (max-width:480px){ .channels{grid-template-columns:1fr;} }
+
+/* =====================================================================
+   INTRO: pintu palka kokpit (components/CockpitGate.js)
+   Urutan: 0–1.1s verifikasi -> 1.0–1.3s kunci berputar -> 1.3–2.2s pintu
+   terbuka -> 1.35–2.5s bingkai HUD membesar & memudar.
+   ===================================================================== */
+html.intro{overflow:hidden;}
+/* Tersembunyi secara default (tanpa JS / reduce motion / sudah pernah diputar).
+   Tampil kalau script awal menyalakan html.intro, lalu tetap tampil lewat .gate--live sampai selesai. */
+.gate{display:none; position:fixed; inset:0; z-index:200; overflow:hidden; cursor:pointer;}
+html.intro .gate, .gate.gate--live{display:block;}
+html:not(.intro) .gate{pointer-events:none;}
+.gate--skip{opacity:0; transition:opacity .3s ease;}
+
+/* tunda animasi lambang hero sampai pintu terbuka */
+html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
+
+/* --- pintu --- */
+.door{
+  --tooth:28px;
+  position:absolute; top:0; bottom:0;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 calc(12.5vh - 2px), rgba(0,0,0,.45) calc(12.5vh - 2px) 12.5vh),
+    linear-gradient(180deg, #1D2A4A 0%, #121B33 55%, #0E162B 100%);
+  animation:doorOpen .9s cubic-bezier(.72,0,.18,1) 1.3s forwards;
+}
+.door.left{
+  left:0; width:50%;
+  clip-path:polygon(0 0, 100% 0, 100% 20%, calc(100% - var(--tooth)) 26%, calc(100% - var(--tooth)) 74%, 100% 80%, 100% 100%, 0 100%);
+  --to:-102%;
+}
+.door.right{
+  left:calc(50% - 28px); width:calc(50% + 28px);
+  clip-path:polygon(var(--tooth) 0, 100% 0, 100% 100%, var(--tooth) 100%, var(--tooth) 80%, 0 74%, 0 26%, var(--tooth) 20%);
+  --to:102%;
+}
+/* garis kobalt & strip peringatan di dekat sambungan */
+.door::before{
+  content:''; position:absolute; top:0; bottom:0; width:18px;
+  background:repeating-linear-gradient(-45deg, rgba(232,179,58,.32) 0 9px, transparent 9px 18px);
+}
+.door::after{content:''; position:absolute; top:0; bottom:0; width:3px; background:var(--cobalt); box-shadow:0 0 18px rgba(52,96,217,.8);}
+.door.left::before{right:48px;}
+.door.left::after{right:calc(var(--tooth) + 2px);}
+.door.right::before{left:48px;}
+.door.right::after{left:calc(var(--tooth) + 2px);}
+/* panel cekung besar */
+.door-panel{
+  position:absolute; left:12%; right:22%; height:30%;
+  border:1px solid rgba(154,166,191,.16);
+  background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.02));
+  clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.door-panel:first-child{top:9%;}
+.door-panel:last-child{bottom:9%;}
+.door.right .door-panel{left:22%; right:12%;}
+@keyframes doorOpen{ to{ transform:translateX(var(--to)); } }
+
+/* --- bingkai atas/bawah --- */
+.gate-bar{
+  position:absolute; left:0; right:0; height:7vh; z-index:2;
+  background:linear-gradient(180deg, #0B1426, #141F38);
+  border-color:rgba(154,166,191,.25); border-style:solid; border-width:0;
+  animation:barOut .7s cubic-bezier(.72,0,.18,1) 1.3s forwards;
+}
+.gate-bar.top{top:0; border-bottom-width:1px; --to:-100%;}
+.gate-bar.bottom{bottom:0; border-top-width:1px; --to:100%;}
+@keyframes barOut{ to{ transform:translateY(var(--to)); } }
+
+/* --- kunci tengah --- */
+.hub{position:absolute; left:50%; top:50%; width:148px; height:148px; margin:-74px 0 0 -74px; z-index:3;}
+.hub-half{position:absolute; inset:0; animation:doorOpen .9s cubic-bezier(.72,0,.18,1) 1.3s forwards;}
+.hub-half.l{clip-path:inset(0 50% 0 0); --to:-50vw;}
+.hub-half.r{clip-path:inset(0 0 0 50%); --to:50vw;}
+.hub-face{
+  position:absolute; inset:0; border-radius:50%;
+  background:
+    radial-gradient(circle, #0B1426 0 26%, transparent 27%),
+    repeating-conic-gradient(from 0deg, #2A3A63 0 10deg, #1B2847 10deg 30deg);
+  border:2px solid var(--armor-shade);
+  box-shadow:inset 0 0 0 10px #141F38, inset 0 0 0 11px rgba(154,166,191,.35);
+  animation:hubTurn .3s cubic-bezier(.5,0,.2,1) 1s forwards;
+}
+/* lampu kunci: merah (terkunci) -> emas (terbuka) */
+.hub-lock{
+  position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px;
+  background:var(--crimson); transform:rotate(45deg);
+  box-shadow:0 0 16px rgba(215,38,61,.9);
+  animation:lockOpen .2s linear 1.05s forwards;
+}
+@keyframes hubTurn{ to{ transform:rotate(90deg); } }
+@keyframes lockOpen{ to{ background:var(--gold); box-shadow:0 0 18px rgba(232,179,58,.9); } }
+
+/* --- status --- */
+.gate-status{
+  position:absolute; left:50%; top:calc(50% + 100px); transform:translateX(-50%); z-index:3;
+  width:min(300px, 80vw); text-align:center;
+  animation:fadeOut .2s ease 1.15s forwards;
+}
+.gate-name{font-family:var(--display); font-weight:600; font-size:15px; color:var(--armor); margin-bottom:6px;}
+.gate-msgs{position:relative; height:22px; font-size:14px; color:var(--steel);}
+.gate-msgs span{position:absolute; inset:0;}
+.gate-msgs .m1{animation:fadeOut .15s ease .95s forwards;}
+.gate-msgs .m2{opacity:0; color:var(--gold); animation:fadeIn .15s ease 1s forwards;}
+.gate-progress{height:2px; background:rgba(154,166,191,.2); margin:12px 0 10px; overflow:hidden;}
+.gate-progress i{display:block; height:100%; width:0; background:var(--armor); animation:fill .9s cubic-bezier(.4,0,.2,1) .15s forwards;}
+.gate-lamps{display:flex; justify-content:center; gap:8px;}
+.gate-lamps i{width:16px; height:4px; background:rgba(154,166,191,.25); animation:lampOn .1s linear forwards; animation-delay:calc(.2s + var(--n) * .14s);}
+@keyframes fill{ to{ width:100%; } }
+@keyframes lampOn{ to{ background:var(--cobalt); box-shadow:0 0 8px rgba(52,96,217,.9); } }
+@keyframes fadeOut{ to{ opacity:0; } }
+@keyframes fadeIn{ to{ opacity:1; } }
+
+/* --- bingkai HUD kokpit (terlihat saat pintu terbuka) --- */
+.gate-hud{position:absolute; inset:0; z-index:1; opacity:0; animation:hudIn 1.15s ease-out 1.35s forwards; pointer-events:none;}
+.hud-c{position:absolute; width:clamp(40px, 8vw, 90px); height:clamp(40px, 8vw, 90px); border:2px solid var(--gold); opacity:.8;}
+.hud-c.tl{top:12vh; left:10vw; border-right:0; border-bottom:0;}
+.hud-c.tr{top:12vh; right:10vw; border-left:0; border-bottom:0;}
+.hud-c.bl{bottom:12vh; left:10vw; border-right:0; border-top:0;}
+.hud-c.br{bottom:12vh; right:10vw; border-left:0; border-top:0;}
+.hud-reticle{
+  position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px;
+  border:1px solid rgba(232,179,58,.7); transform:rotate(45deg);
+}
+@keyframes hudIn{
+  0%{opacity:0; transform:scale(.94);}
+  30%{opacity:1;}
+  100%{opacity:0; transform:scale(1.18);}
+}
+
+/* --- tombol lewati --- */
+.gate-skip{
+  position:absolute; right:20px; bottom:calc(7vh + 16px); z-index:4;
+  font-family:var(--body); font-size:14px; color:var(--steel);
+  background:rgba(11,20,38,.7); border:1px solid var(--edge-hi); padding:8px 14px; cursor:pointer;
+  animation:fadeOut .2s ease 1.2s forwards;
+}
+.gate-skip:hover{color:var(--armor); border-color:var(--armor-shade);}
+
+@media (max-width:640px){
+  .hub{width:112px; height:112px; margin:-56px 0 0 -56px;}
+  .door{--tooth:20px;}
+  .door.right{left:calc(50% - 20px); width:calc(50% + 20px);}
+  .door-panel{display:none;}
+  .gate-status{top:calc(50% + 80px);}
+}

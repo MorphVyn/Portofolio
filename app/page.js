@@ -1,3 +1,4 @@
+import CockpitGate from '@/components/CockpitGate';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Projects from '@/components/Projects';
@@ -9,6 +10,7 @@ import Contact from '@/components/Contact';
 export default function Home() {
   return (
     <>
+      <CockpitGate />
       <Header />
       <main className="wrap">
         <Hero />

@@ -23,9 +23,15 @@ export const metadata = {
 
 export const viewport = { themeColor: '#0B1426' };
 
+// Jalan sebelum halaman tampil: putar intro hanya sekali per tab & bukan untuk "reduce motion".
+const introScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('rsa-intro')){document.documentElement.classList.add('intro')}}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${display.variable} ${body.variable}`}>
+    <html lang="id" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );
