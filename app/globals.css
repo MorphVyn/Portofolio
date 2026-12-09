@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+/* Font Poppins di-load lewat next/font (app/layout.js) -> var(--font-poppins) */
 
 :root{
   --bg:#0B1A3A;
@@ -10,8 +10,8 @@
   --text:#FAF9F4;
   --text-dim:#C3CADC;
   --text-faint:#7C88A8;
-  --serif:'Poppins', sans-serif;
-  --sans:'Poppins', sans-serif;
+  --serif:var(--font-poppins), 'Poppins', sans-serif;
+  --sans:var(--font-poppins), 'Poppins', sans-serif;
   --wrap-max:1080px;
 }
 
@@ -269,6 +269,26 @@ section{padding:80px 0;}
   -webkit-mask-image:linear-gradient(to left, black, transparent 55%);
   mask-image:linear-gradient(to left, black, transparent 55%);
   opacity:.08;
+}
+.theme-iot::before{
+  /* jalur sirkuit */
+  background-image:
+    linear-gradient(var(--card-accent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--card-accent) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to left, black, transparent 55%);
+  mask-image:linear-gradient(to left, black, transparent 55%);
+  opacity:.07;
+}
+.theme-ticket::before{
+  /* sobekan tiket */
+  background-image:
+    radial-gradient(circle at 100% 50%, var(--card-accent) 0 26px, transparent 27px),
+    repeating-linear-gradient(to bottom, var(--card-accent) 0 6px, transparent 6px 14px);
+  background-size:100% 100%, 1px 100%;
+  background-position:0 0, calc(100% - 64px) 0;
+  background-repeat:no-repeat;
+  opacity:.1;
 }
 .pc-icon{
   width:20px; height:20px; color:var(--card-accent, var(--accent));
