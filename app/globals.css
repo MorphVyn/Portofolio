@@ -147,8 +147,7 @@ img, svg{display:block;}
 /* ---------- hero ---------- */
 .hero{
   padding:72px 0 0;
-  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
-  gap:32px 48px; align-items:center;
+  display:grid; grid-template-columns:minmax(0,1fr);
 }
 .availability{
   display:inline-flex; align-items:center; gap:10px;
@@ -167,31 +166,6 @@ img, svg{display:block;}
 .hero-intro p:first-child{color:var(--armor); font-size:clamp(18px, 1.8vw, 21px); line-height:1.5;}
 .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:32px;}
 
-.crest{width:100%; max-width:420px; justify-self:end; aspect-ratio:1;}
-.crest svg{width:100%; height:100%; overflow:visible;}
-.crest .plate{stroke:rgba(14,26,51,.55); stroke-width:1.5; stroke-linejoin:round;}
-.crest .p-white{fill:#FFFFFF;}
-.crest .p-shade{fill:#DCE2EC;}
-.crest .p-cobalt{fill:var(--cobalt);}
-.crest .p-dark{fill:#1B2A4F;}
-.crest .p-crimson{fill:var(--crimson);}
-.crest .v-line{fill:none; stroke:var(--gold); stroke-width:2; stroke-linejoin:miter; opacity:.9;}
-.crest .panel-line{fill:none; stroke:rgba(14,26,51,.4); stroke-width:1.5;}
-.crest .ring{fill:none; stroke:var(--edge-hi); stroke-width:1; stroke-dasharray:3 7;}
-
-/* Satu-satunya animasi otomatis: pelat crest terpasang saat halaman dibuka */
-@media (prefers-reduced-motion: no-preference){
-  .crest .plate{opacity:0; animation:plateIn .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * 90ms + 150ms);}
-  .crest .v-line{stroke-dasharray:420; stroke-dashoffset:420; animation:drawV .9s ease-out .75s forwards;}
-  .crest .ring{animation:spin 60s linear infinite; transform-origin:200px 200px;}
-}
-@keyframes plateIn{
-  from{opacity:0; transform:translate(var(--dx, 0), var(--dy, 0));}
-  to{opacity:1; transform:none;}
-}
-@keyframes drawV{ to{stroke-dashoffset:0;} }
-@keyframes spin{ to{transform:rotate(360deg);} }
-
 .loadout{
   grid-column:1 / -1;
   display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px;
@@ -208,8 +182,7 @@ img, svg{display:block;}
   .loadout .slot:last-child{grid-column:1 / -1;}
 }
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr; padding-top:40px;}
-  .crest{display:none;}  /* di HP, konten langsung terlihat */
+  .hero{padding-top:40px;}
   .hero-name span + span{padding-left:0;}
 }
 
@@ -332,8 +305,6 @@ html.intro .gate, .gate.gate--live{display:block;}
 html:not(.intro) .gate{pointer-events:none;}
 .gate--skip{opacity:0; transition:opacity .3s ease;}
 
-/* tunda animasi lambang hero sampai pintu terbuka */
-html.intro .crest .plate, html.intro .crest .v-line{animation:none;}
 
 /* --- pintu --- */
 .door{

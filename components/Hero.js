@@ -1,4 +1,3 @@
-import Crest from './Crest';
 import Icon from './Icon';
 import { profile, capabilities } from '@/data/portfolio';
 
@@ -21,7 +20,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <Crest />
 
       <ul className="loadout" aria-label="What I work on">
         {capabilities.map((c) => (

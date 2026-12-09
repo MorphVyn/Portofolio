@@ -21,8 +21,7 @@ dan isi `repo: null` kalau repository-nya private.
 
 ```
 app/          layout.js (font, metadata), page.js, globals.css
-components/   satu komponen per section + Crest (ilustrasi pelat di hero)
-              + CockpitGate (intro pintu kokpit, sekali per tab; buka tab baru untuk melihatnya lagi)
+components/   satu komponen per section + CockpitGate (intro pintu kokpit, sekali per tab; buka tab baru untuk melihatnya lagi)
 data/         portfolio.js — sumber konten
 public/       CV (PDF)
 ```
